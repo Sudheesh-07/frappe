@@ -40,9 +40,16 @@ $.extend(frappe.contacts, {
 
 	get_last_doc: function (frm) {
 		const reverse_routes = frappe.route_history.slice().reverse();
-		const last_route = reverse_routes.find((route) => {
-			return route[0] === "Form" && route[1] !== frm.doctype;
-		});
+		let last_route = null;
+		for (let route of reverse_routes) {
+			if (route[0] === "Form" && route[1] === frm.doctype) {
+				continue;
+			}
+			if (route[0] === "Form") {
+				last_route = route;
+			}
+			break;
+		}
 		let doctype = last_route && last_route[1];
 		let docname = last_route && last_route[2];
 
